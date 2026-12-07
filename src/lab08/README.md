@@ -60,5 +60,6 @@ python -c "from src.lab08.models import make_student; from src.lab08.serialize i
 ]
 
 ## Скриншоты работы
-![Корректная загрузка](../images/lab08/img01.png)
-![Обработка битой записи](../images/lab08/img02.png)
+<img width="764" height="211" alt="image" src="https://github.com/user-attachments/assets/5bf174dc-e6a5-41f3-a967-cdee2a36055d" />
+
+<img width="778" height="327" alt="image" src="https://github.com/user-attachments/assets/6522b0c3-fbc0-40cc-863b-90ad867f00d8" />
