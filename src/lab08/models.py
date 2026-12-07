@@ -101,10 +101,17 @@ def student_to_dict(rec: dict) -> dict:
 
 def student_from_dict(d: dict) -> dict:
     """Десериализация: берет ровно нужные ключи, приводит gpa к float, валидирует."""
-    # Берем только нужные поля, игнорируя лишние (если они есть во входном словаре)
     rec = {k: d.get(k) for k in STUDENT_FIELDS}
     
-    # Приводим gpa к float, если пришло int
+    # --- ИЗМЕНЕНИЕ ЗДЕСЬ ---
+    # Если gpa пришло строкой (как из CSV), пытаемся превратить в float
+    if isinstance(rec["gpa"], str):
+        try:
+            rec["gpa"] = float(rec["gpa"])
+        except ValueError:
+            pass # Если не получилось (например, ввели "abc"), валидация ниже сама упадет с ошибкой
+            
+    # Приводим gpa к float, если передали int
     if isinstance(rec["gpa"], int) and not isinstance(rec["gpa"], bool):
         rec["gpa"] = float(rec["gpa"])
         
